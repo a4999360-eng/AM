@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AM | Redefining Global Elegance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Montserrat:wght@200;300;400;600&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        /* CSS Luxury Styling - 🔥 High Performance Mode */
+        :root {
+            /* Dark Mode (Default) */
+            --bg-deep-black: #000000;
+            --bg-dark-card: #080808;
+            --accent-gold: #c3a060;
+            --accent-gold-rgb: 195, 160, 96;
+            --accent-silver: #d1d1d1;
+            --text-white: #ffffff;
+            --text-offwhite: #e0e0e0;
+            --text-gray: #707070;
+            --border-subtle: rgba(255,255,255,0.05);
+            --header-bg: rgba(0,0,0,0.9);
+            --header-bg-scroll: rgba(0,0,0,0.95);
+            --search-bg: rgba(255,255,255,0.05);
+            --search-focus-bg: rgba(255,255,255,0.08);
+            --cart-bg: rgba(10,10,10,0.95);
+            --cart-item-bg: rgba(255,255,255,0.03);
+            --cart-item-border: rgba(255,255,255,0.02);
+            --cart-border: rgba(255,255,255,0.1);
+            --comment-bg: rgba(10,10,10,0.95);
+            --comment-box-bg: rgba(255,255,255,0.05);
+            --comment-item-bg: rgba(255,255,255,0.03);
+            --filter-border: #333;
+            --about-card-bg: rgba(255,255,255,0.02);
+            --footer-bg: #080808;
+            --input-color: #ffffff;
+            --transition-smooth: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --font-signature: 'Great Vibes', cursive;
+        }
+
+        /* ☀️ Light Mode Variables */
+        body.light-mode {
+            --bg-deep-black: #f5f0ea;
+            --bg-dark-card: #ede8e0;
+            --accent-gold: #9a7230;
+            --accent-gold-rgb: 154, 114, 48;
+            --accent-silver: #555555;
+            --text-white: #111111;
+            --text-offwhite: #2a2a2a;
+            --text-gray: #666666;
+            --border-subtle: rgba(0,0,0,0.08);
+            --header-bg: rgba(245,240,234,0.92);
+            --header-bg-scroll: rgba(245,240,234,0.98);
+            --search-bg: rgba(0,0,0,0.06);
+            --search-focus-bg: rgba(0,0,0,0.09);
+            --cart-bg: rgba(245,240,234,0.97);
+            --cart-item-bg: rgba(0,0,0,0.04);
+            --cart-item-border: rgba(0,0,0,0.05);
+            --cart-border: rgba(0,0,0,0.12);
+            --comment-bg: rgba(245,240,234,0.97);
+            --comment-box-bg: rgba(0,0,0,0.05);
+            --comment-item-bg: rgba(0,0,0,0.04);
+            --filter-border: #ccc;
+            --about-card-bg: rgba(0,0,0,0.03);
+            --footer-bg: #ede8e0;
+            --input-color: #111111;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-deep-black);
+            color: var(--text-white);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            font-weight: 300;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition-smooth); }
+        ul { list-style: none; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep-black); }
+        ::-webkit-scrollbar-thumb { background: var(--text-gray); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-gold); }
+
+        /* 🔥 Superior Header */
+        header {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--header-bg);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(var(--accent-gold-rgb), 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition-smooth);
+        }
+
+        /* High-End Professional AM Logo */
+        .am-logo {
+            font-family: var(--font-signature); /* Elegant signature font */
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #e8d5b5 50%, var(--accent-gold) 100%); /* Metallic Gold Effect */
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            letter-spacing: 2px;
+            filter: drop-shadow(0px 4px 10px rgba(0,0,0,0.3));
+            transition: 0.5s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .am-logo:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0px 4px 15px rgba(var(--accent-gold-rgb), 0.5));
+            background: linear-gradient(135deg, #e8d5b5 0%, var(--accent-gold) 50%, #e8d5b5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        /* Scaled version for Header Navigation */
+        .nav-logo {
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-links { display: flex; align-items: center; }
+        .nav-links li { margin-left: 35px; }
+        .nav-links a {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-offwhite);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-gold);
+            transition: var(--transition-smooth);
+        }
+        .nav-links a:hover { color: var(--accent-gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* 🔥 Iconic Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background: radial-gradient(circle at center, #1e1e1e 0%, #000000 70%);
+            position: relative;
+            transition: background 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* ☀️ Hero Light Mode */
+        body.light-mode .hero {
+            background: radial-gradient(circle at center, #fffbf5 0%, #f0e8d8 70%);
+        }
+
+        /* Subtitle from image */
+        .hero .brand-statement {
+            font-size: 0.9rem;
+            color: var(--accent-silver);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            opacity: 0.8;
+            font-weight: 200;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            line-height: 1.1;
+            font-weight: 700;
+            font-style: italic;
+            text-transform: capitalize;
+            animation: fadeInDown 1.5s var(--transition-smooth);
+            color: var(--text-white);
+        }
+
+        .hero p {
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            letter-spacing: 3px;
+            max-width: 700px;
+            animation: fadeInUp 1.5s var(--transition-smooth);
+        }
+
+        .luxury-btn {
+            padding: 18px 50px;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            background: transparent;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .luxury-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(var(--accent-gold-rgb), 0.3), transparent);
+            transition: 0.6s;
+        }
+
+        .luxury-btn:hover {
+            background: var(--accent-gold);
+            color: #000;
+            box-shadow: 0 0 20px rgba(var(--accent-gold-rgb), 0.5);
+        }
+        .luxury-btn:hover::before { left: 100%; }
+
+        /* 🔥 Advanced Product Section */
+        .collection { padding: 120px 8%; text-align: center; background-color: var(--bg-deep-black); transition: var(--transition-smooth); }
+        .section-header { margin-bottom: 80px; }
+        .section-header h2 { font-family: var(--font-serif); font-size: 3rem; text-transform: uppercase; letter-spacing: 5px; margin-bottom: 10px; color: var(--text-white); }
+        .section-header p { color: var(--text-gray); font-size: 1rem; letter-spacing: 2px; }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+        }
+
+        .product-card {
+            background-color: var(--bg-dark-card);
+            padding: 30px;
+            border: 1px solid var(--border-subtle);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            display: block; /* For flex/block hiding */
+        }
+        
+        .product-card.hidden { display: none !important; }
+
+        /* --- 🔍 Search & Filter --- */
+        .search-wrapper { max-width: 600px; margin: 0 auto 40px auto; padding: 0 20px; position: relative; }
+        #amSearch { width: 100%; padding: 15px 25px; background: var(--search-bg); border: 1px solid rgba(var(--accent-gold-rgb), 0.3); border-radius: 50px; color: var(--input-color); font-size: 16px; outline: none; transition: 0.3s; box-sizing: border-box; font-family: inherit; }
+        #amSearch:focus { border-color: var(--accent-gold); box-shadow: 0 0 15px rgba(var(--accent-gold-rgb), 0.2); background: var(--search-focus-bg); }
+
+        .filter-container { margin-bottom: 50px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .filter-nav-btn { background: transparent; color: var(--text-gray); border: 1px solid var(--filter-border); padding: 8px 25px; border-radius: 30px; cursor: pointer; font-weight: 600; transition: 0.3s; font-family: inherit; letter-spacing: 1px; text-transform: uppercase; font-size: 0.8rem; }
+        .filter-nav-btn:hover { border-color: var(--accent-gold); color: var(--text-white); }
+        .filter-nav-btn.active { background: var(--accent-gold); color: #000; border-color: var(--accent-gold); }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            transform: scaleX(0);
+            transition: var(--transition-smooth);
+        }
+
+        .product-card:hover {
+            border-color: rgba(var(--accent-gold-rgb), 0.3);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+        .product-card:hover::before { transform: scaleX(1); }
+
+        .image-wrapper {
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .product-card img {
+            width: 100%; height: 400px; object-fit: cover; 
+            filter: grayscale(20%);
+            transition: var(--transition-smooth);
+            display: block;
+        }
+        .product-card:hover img { filter: grayscale(0%); transform: scale(1.05); }
+
+        /* --- 🔍 Image Modal --- */
+        #imgModal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 5000; display: none;
+            justify-content: center; align-items: center;
+        }
+        #imgModal img {
+            max-width: 90%; max-height: 90%; border-radius: 10px;
+            box-shadow: 0 0 30px rgba(var(--accent-gold-rgb), 0.3); border: 2px solid var(--accent-gold);
+            animation: zoomIn 0.3s;
+        }
+        #imgModal .close-modal {
+            position: absolute; top: 30px; right: 40px; font-size: 40px; color: white; cursor: pointer; transition: 0.3s;
+        }
+        #imgModal .close-modal:hover { color: var(--accent-gold); transform: scale(1.1); }
+        @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .view-icon {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.5);
+            background: rgba(0,0,0,0.6); color: var(--accent-gold);
+            width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 20px; opacity: 0; transition: 0.4s; z-index: 10; cursor: pointer;
+        }
+        .image-wrapper { cursor: pointer; }
+        .image-wrapper:hover .view-icon { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+        /* --- 👕 Size Selector --- */
+        .size-selector {
+            display: flex; justify-content: center; gap: 8px; margin-bottom: 20px;
+        }
+        .size-btn {
+            padding: 5px 10px; border: 1px solid #444; color: #888; border-radius: 4px; cursor: pointer; font-size: 0.8rem; transition: 0.3s;
+        }
+        .size-btn:hover { border-color: var(--accent-gold); color: white; }
+        .size-btn.active { background: var(--accent-gold); border-color: var(--accent-gold); color: #000; font-weight: bold; }
+
+        .product-card h3 {
+            font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-offwhite); margin-bottom: 8px;
+            font-weight: 400;
+        }
+        .product-card .product-meta { color: var(--accent-silver); font-size: 0.8rem; letter-spacing: 1px; margin-bottom: 15px; font-weight: 200; }
+
+        .price-tag { font-size: 1.4rem; color: var(--text-white); font-weight: 600; display: block; margin-bottom: 15px; font-family: var(--font-serif); }
+
+        .add-cart-btn {
+            background: none;
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            padding: 12px 25px;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            transition: var(--transition-smooth);
+            position: relative;
+            z-index: 2;
+        }
+        .add-cart-btn:hover { background: var(--accent-gold); color: #000; }
+
+        /* 🔥 Footer with Logo signature */
+        footer {
+            padding: 70px 8%;
+            text-align: center;
+            border-top: 1px solid var(--border-subtle);
+            background-color: var(--footer-bg);
+            color: var(--text-gray);
+            transition: var(--transition-smooth);
+        }
+        /* --- ⭐️ AM Portfolio Button --- */
+        .am-portfolio-btn {
+            background: #111; 
+            color: #f0f0f0;
+            padding: 15px 40px;
+            font-size: 18px;
+            border: 1px solid #222; 
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px; 
+            font-family: inherit;
+        }
+
+        .am-brand {
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-transform: uppercase; 
+            border-right: 1px solid #444; 
+            padding-right: 12px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .am-portfolio-btn:hover { background: #161616; border-color: #444; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8); color: white; }
+        .am-portfolio-btn::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent); transition: 0.6s; }
+        .am-portfolio-btn:hover::after { left: 100%; }
+        .am-portfolio-btn:active { transform: scale(0.98); }
+
+        footer .am-logo { margin-bottom: 20px; opacity: 0.8; }
+        footer p { font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase; }
+
+        /* --- 🔥 Language Switcher & WhatsApp --- */
+        .lang-switch {
+            border: 1px solid var(--accent-gold);
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: var(--transition-smooth);
+            color: var(--accent-gold);
+            font-family: 'Cairo', sans-serif;
+            margin-left: 20px;
+        }
+        .lang-switch:hover { background: var(--accent-gold); color: #000; }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            z-index: 2000;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); background-color: #128c7e; color: #fff; }
+
+        /* --- 👤 User Profile & Google Sign-In --- */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(var(--accent-gold-rgb), 0.3);
+            border-radius: 30px;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(5px);
+        }
+
+        .user-avatar-wrap:hover {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 12px rgba(var(--accent-gold-rgb), 0.3);
+        }
+
+        .user-avatar-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1.5px solid var(--accent-gold);
+            object-fit: cover;
+        }
+
+        .user-name-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-white);
+            letter-spacing: 0.5px;
+            font-family: inherit;
+        }
+
+        .logout-btn {
+            background: rgba(255, 77, 77, 0.1);
+            border: 1px solid rgba(255, 77, 77, 0.3);
+            color: #ff4d4d;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #ff4d4d;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(255, 77, 77, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* --- 🛒 Side Cart Panel --- */
+        .cart-icon { cursor: pointer; position: relative; font-size: 1.2rem; color: var(--accent-gold); display: flex; align-items: center; transition: 0.3s; }
+        .cart-icon:hover { text-shadow: 0 0 10px rgba(var(--accent-gold-rgb), 0.5); }
+        .cart-count { position: absolute; top: -8px; right: -12px; background: #e74c3c; color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.7rem; font-weight: bold; }
+
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 350px;
+            max-width: 100vw;
+            height: 100%;
+            background: var(--cart-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: -5px 0 30px rgba(0,0,0,0.3);
+            z-index: 3000;
+            padding: 30px;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid rgba(var(--accent-gold-rgb), 0.2);
+        }
+
+        .cart-sidebar.active { right: 0; }
+
+        .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid var(--cart-border); padding-bottom: 15px; }
+        .cart-header h3 { font-family: var(--font-serif); font-size: 1.5rem; letter-spacing: 2px; color: var(--accent-gold); }
+        .close-cart { cursor: pointer; font-size: 1.5rem; color: var(--text-gray); transition: 0.3s; }
+        .close-cart:hover { color: var(--accent-gold); transform: rotate(90deg); }
+
+        .cart-items { flex-grow: 1; overflow-y: auto; margin-bottom: 20px; }
+        .cart-item { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; background: var(--cart-item-bg); padding: 15px; border-radius: 4px; border: 1px solid var(--cart-item-border); }
+        .cart-item-header { display: flex; justify-content: space-between; align-items: center; }
+        .cart-item-remove { cursor: pointer; color: #ff4d4d; font-size: 0.9rem; transition: 0.3s; opacity: 0.7; }
+        .cart-item-remove:hover { opacity: 1; transform: scale(1.1); }
+        .cart-item-info { display: flex; justify-content: space-between; font-size: 0.85rem; }
+        
+        /* Sidebar Scrollbar */
+        .cart-items::-webkit-scrollbar { width: 4px; }
+        .cart-items::-webkit-scrollbar-track { background: transparent; }
+        .cart-items::-webkit-scrollbar-thumb { background: var(--accent-gold); }
+
+        .cart-footer { border-top: 1px solid var(--cart-border); padding-top: 20px; }
+        .total-price { font-size: 1.2rem; display: flex; justify-content: space-between; margin-bottom: 20px; color: var(--text-white); font-family: var(--font-serif); }
+        .total-price span:last-child { color: var(--accent-gold); font-weight: bold; }
+
+        .cart-btn {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            border-radius: 2px;
+        }
+
+        .btn-wa { background: #25d366; color: white; text-decoration: none; }
+        .btn-wa:hover { background: #1da851; color: white; }
+
+        .btn-cash { background: transparent; border: 1px solid var(--accent-gold); color: var(--accent-gold); }
+        .btn-cash:hover { background: var(--accent-gold); color: black; }
+
+        #cash-number { display: none; text-align: center; color: var(--accent-gold); margin-top: 10px; font-weight: 600; border: 1px dashed var(--accent-gold); padding: 10px; border-radius: 4px; letter-spacing: 1px; }
+
+        /* --- ⏳ Luxury Loader --- */
+        #loader { position: fixed; width: 100vw; height: 100vh; background: var(--bg-deep-black); display: flex; justify-content: center; align-items: center; z-index: 9999; flex-direction: column; transition: opacity 0.8s ease; }
+        .spinner { border: 3px solid rgba(var(--accent-gold-rgb), 0.2); border-top: 3px solid var(--accent-gold); border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin-top: 20px; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* --- ⬆️ Scroll to Top Button --- */
+        #topBtn { position: fixed; bottom: 30px; left: 30px; background: rgba(0,0,0,0.8); color: var(--accent-gold); border: 1px solid var(--accent-gold); width: 45px; height: 45px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: none; z-index: 2000; transition: 0.3s; backdrop-filter: blur(5px); align-items: center; justify-content: center; opacity: 0; transform: translateY(20px); }
+        #topBtn.visible { display: flex; opacity: 1; transform: translateY(0); }
+        #topBtn:hover { background: var(--accent-gold); color: #000; transform: translateY(-5px); }
+
+        /* --- 🍞 Toast Notification --- */
+        #toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(50px); background: rgba(var(--accent-gold-rgb), 0.95); color: #000; padding: 12px 30px; border-radius: 30px; font-weight: bold; font-family: var(--font-sans); box-shadow: 0 10px 30px rgba(0,0,0,0.5); opacity: 0; transition: 0.5s; z-index: 4000; pointer-events: none; letter-spacing: 1px; }
+        #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+
+
+        /* --- 💬 Comments System --- */
+        #commentBtn {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--accent-gold);
+            color: #000;
+            font-size: 24px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            transition: 0.3s;
+            z-index: 2000;
+        }
+        #commentBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 20px rgba(var(--accent-gold-rgb), 0.6);
+        }
+
+        #commentBox {
+            position: fixed;
+            bottom: 170px;
+            right: 30px;
+            width: 320px;
+            max-width: 90vw;
+            background: var(--comment-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(var(--accent-gold-rgb), 0.3);
+            color: var(--text-white);
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 2000;
+            animation: fadeInUp 0.4s var(--transition-smooth);
+        }
+        #commentBox h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: center;
+            font-family: var(--font-serif);
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+        }
+        #commentBox textarea {
+            width: 100%;
+            height: 80px;
+            border-radius: 5px;
+            border: 1px solid var(--cart-border);
+            padding: 10px;
+            margin-bottom: 10px;
+            background: var(--comment-box-bg);
+            color: var(--input-color);
+            font-family: inherit;
+            resize: none;
+            outline: none;
+        }
+        #commentBox textarea:focus {
+            border-color: var(--accent-gold);
+        }
+        #commentBox button {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        #commentBox button:hover {
+            background: #dfb974;
+        }
+        #commentsList {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 15px;
+            padding-right: 5px;
+        }
+        #commentsList::-webkit-scrollbar { width: 4px; }
+        #commentsList::-webkit-scrollbar-track { background: transparent; }
+        #commentsList::-webkit-scrollbar-thumb { background: var(--accent-gold); }
+
+        .comment-rating-input {
+            text-align: center; margin-bottom: 10px; font-size: 24px;
+        }
+        .comment-rating-input span {
+            cursor: pointer; color: #444; transition: 0.3s; margin: 0 4px;
+        }
+        .comment-rating-input span.active { color: var(--accent-gold); text-shadow: 0 0 10px var(--accent-gold); }
+        .cmt-stars { font-size: 0.8rem; margin-bottom: 5px; color: var(--accent-gold); }
+        .delete-cmt {
+            cursor: pointer; font-size: 1rem; opacity: 0.6; transition: 0.3s;
+        }
+        .delete-cmt:hover { opacity: 1; color: #ff4d4d; transform: scale(1.1); }
+
+        .comment-item {
+            background: var(--comment-item-bg);
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            border-left: 2px solid var(--accent-gold);
+            word-break: break-word;
+            position: relative;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3.2rem; }
+            .hero p { font-size: 1.1rem; }
+        }
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            .logo { font-size: 1.8rem; }
+            .nav-links { display: none; } /* Hide nav on mobile for simplicity */
+            .hero h1 { font-size: 2.5rem; letter-spacing: 4px; }
+            .hero p { font-size: 1rem; }
+            .luxury-btn { padding: 15px 35px; }
+            .product-card img { height: auto; }
+        }
+
+
+        /* --- 🌙☀️ Dark / Light Mode Toggle Button --- */
+        #themeBtn {
+            position: fixed;
+            bottom: 100px;
+            left: 30px;
+            background: var(--bg-dark-card);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            font-size: 20px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: var(--transition-smooth);
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            overflow: hidden;
+        }
+        #themeBtn:hover {
+            transform: scale(1.12) rotate(20deg);
+            box-shadow: 0 4px 20px rgba(var(--accent-gold-rgb), 0.55);
+        }
+        /* Smooth icon transition inside button */
+        #themeBtn i {
+            transition: transform 0.45s cubic-bezier(0.23,1,0.32,1), opacity 0.3s;
+        }
+        #themeBtn.switching i {
+            transform: rotate(180deg) scale(0.5);
+            opacity: 0;
+        }
+
+        /* Tooltip above theme button */
+        #themeBtn::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 58px;
+            left: 50%;
+            transform: translateX(-50%) translateY(6px);
+            background: var(--bg-dark-card);
+            color: var(--text-white);
+            border: 1px solid rgba(var(--accent-gold-rgb), 0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+            font-family: var(--font-sans);
+            letter-spacing: 1px;
+        }
+        #themeBtn:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* --- ℹ️ About Us Section --- */
+        .about-section {
+            padding: 120px 8%;
+            background: linear-gradient(180deg, var(--bg-deep-black) 0%, var(--bg-dark-card) 100%);
+            text-align: center;
+            border-top: 1px solid rgba(var(--accent-gold-rgb), 0.15);
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+        .about-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .about-card {
+            background: var(--about-card-bg);
+            border: 1px solid rgba(var(--accent-gold-rgb), 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-align: start;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            transform: scaleX(0);
+            transition: var(--transition-smooth);
+        }
+        .about-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(var(--accent-gold-rgb), 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .about-card:hover::before {
+            transform: scaleX(1);
+        }
+        .about-icon {
+            color: var(--accent-gold);
+            font-size: 2.2rem;
+            flex-shrink: 0;
+            margin-top: 3px;
+            filter: drop-shadow(0 0 8px rgba(var(--accent-gold-rgb), 0.3));
+        }
+        .about-card-info h3 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .about-card-info p {
+            color: var(--text-offwhite);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        .about-card-info a {
+            color: var(--text-offwhite);
+            transition: 0.3s;
+        }
+        .about-card-info a:hover {
+            color: var(--accent-gold);
+        }
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🔍 Image View Modal -->
+    <div id="imgModal" onclick="this.style.display='none'">
+        <span class="close-modal">&times;</span>
+        <img id="modalImg" src="" alt="View Product" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- ⏳ Luxury Loader -->
+    <div id="loader">
+        <h1 class="am-logo" style="font-size: 4rem; margin: 0; cursor: default; letter-spacing: 4px;">AM</h1>
+        <div class="spinner"></div>
+    </div>
+
+    <header>
+        <div class="am-logo nav-logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">AM</div>
+        <ul class="nav-links">
+            <li><a href="#" data-i18n="nav-home">Home</a></li>
+            <li><a href="#collection" data-i18n="nav-collection">Collection</a></li>
+
+            <li><a href="#about" data-i18n="nav-about">About Us</a></li>
+            <li><a href="#" data-i18n="nav-world">World of AM</a></li>
+            <li>
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fa-solid fa-bag-shopping"></i> 
+                    <span data-i18n="nav-cart" style="margin-left:5px; font-family:'Montserrat', sans-serif; font-size:0.8rem; letter-spacing:2px; text-transform:uppercase;">Cart</span>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </li>
+        </ul>
+        <div class="header-actions">
+            <div id="user-profile">
+                <div id="g_id_onload"
+                     data-client_id="452956702998-ivve5qvsvi174l08a3bbfep4cmkqn6o3.apps.googleusercontent.com"
+                     data-context="signin"
+                     data-ux_mode="popup"
+                     data-callback="handleCredentialResponse"
+                     data-auto_prompt="false">
+                </div>
+                <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-text="signin_with" data-size="large"></div>
+            </div>
+            <div class="lang-switch" onclick="toggleLang()">العربية / EN</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="brand-statement" data-i18n="hero-sub">AM: Redefining Global Elegance</div>
+        <h1 data-i18n="hero-title">Own Your Style.</h1>
+        <p data-i18n="hero-desc">This is not just fashion. This is a testament to comfort and distinction.</p>
+        <button class="luxury-btn" onclick="document.getElementById('collection').scrollIntoView({behavior: 'smooth'})" data-i18n="hero-btn">Discover the Collection</button>
+    </section>
+
+    <section class="collection" id="collection">
+        <div class="section-header">
+            <h2 data-i18n="sec-title">The Essential Line</h2>
+            <p data-i18n="sec-desc">Meticulously crafted for the discerning individual</p>
+        </div>
+
+        <div class="search-wrapper">
+            <input type="text" id="amSearch" data-i18n-placeholder="search-placeholder" placeholder="Search by model, color, or price..." onkeyup="searchProducts()">
+        </div>
+
+        <div class="filter-container">
+            <button class="filter-nav-btn active" data-filter="all" onclick="filterSeason('all', this)" data-i18n="filter-all">All</button>
+            <button class="filter-nav-btn" data-filter="winter" onclick="filterSeason('winter', this)" data-i18n="filter-winter">Winter</button>
+            <button class="filter-nav-btn" data-filter="summer" onclick="filterSeason('summer', this)" data-i18n="filter-summer">Summer</button>
+        </div>
+
+        <div class="product-grid" id="productContainer">
+            
+            <!-- 🧥 Winter Products -->
+            <div class="product-card" data-color="black" data-season="winter">
+                <div class="image-wrapper" onclick="openImageModal(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1556821744-10c08721406c?w=600&auto=format&fit=crop" alt="Black AM Hoodie">
+                    <div class="view-icon"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <h3 data-i18n="prod1-title" class="product-title">AM Signature Black</h3>
+                <div class="product-meta" data-i18n="prod-meta1">Premium Cotton | Gold Embroidery</div>
+                <span class="price-tag">850 EGP</span>
+                <div class="size-selector">
+                    <span class="size-btn active" onclick="selectSize(this)">L</span>
+                    <span class="size-btn" onclick="selectSize(this)">XL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXXL</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('AM Signature Black', 850, this)" data-i18n="add-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-color="white" data-season="summer">
+                <div class="image-wrapper" onclick="openImageModal(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&auto=format&fit=crop" alt="White AM Hoodie">
+                    <div class="view-icon"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <h3 data-i18n="prod2-title" class="product-title">AM Signature White</h3>
+                <div class="product-meta" data-i18n="prod-meta2">Premium Cotton | Silver Embroidery</div>
+                <span class="price-tag">850 EGP</span>
+                <div class="size-selector">
+                    <span class="size-btn active" onclick="selectSize(this)">L</span>
+                    <span class="size-btn" onclick="selectSize(this)">XL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXXL</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('AM Signature White', 850, this)" data-i18n="add-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-color="blue" data-season="summer">
+                <div class="image-wrapper" onclick="openImageModal(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=600&auto=format&fit=crop" alt="Navy AM Hoodie">
+                    <div class="view-icon"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <h3 data-i18n="prod3-title" class="product-title">AM Midnight Blue</h3>
+                <div class="product-meta" data-i18n="prod-meta3">Premium Cotton | Tone-on-Tone</div>
+                <span class="price-tag">900 EGP</span>
+                <div class="size-selector">
+                    <span class="size-btn active" onclick="selectSize(this)">L</span>
+                    <span class="size-btn" onclick="selectSize(this)">XL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXXL</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('AM Midnight Blue', 900, this)" data-i18n="add-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-color="black" data-season="winter">
+                <div class="image-wrapper" onclick="openImageModal(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1509824227185-9c5a01cebf0f?w=600&auto=format&fit=crop" alt="Black Oversize Hoodie">
+                    <div class="view-icon"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <h3 data-i18n="prod4-title" class="product-title">AM Black Oversize</h3>
+                <div class="product-meta" data-i18n="prod-meta4">Streetwear Fit | Minimalist Text</div>
+                <span class="price-tag">900 EGP</span>
+                <div class="size-selector">
+                    <span class="size-btn active" onclick="selectSize(this)">L</span>
+                    <span class="size-btn" onclick="selectSize(this)">XL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXXL</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('AM Black Oversize', 900, this)" data-i18n="add-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-color="beige" data-season="winter">
+                <div class="image-wrapper" onclick="openImageModal(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&auto=format&fit=crop" alt="Beige Sand Hoodie">
+                    <div class="view-icon"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <h3 data-i18n="prod5-title" class="product-title">AM Beige Sand</h3>
+                <div class="product-meta" data-i18n="prod-meta5">Desert Tone | Supreme Comfort</div>
+                <span class="price-tag">850 EGP</span>
+                <div class="size-selector">
+                    <span class="size-btn active" onclick="selectSize(this)">L</span>
+                    <span class="size-btn" onclick="selectSize(this)">XL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXXL</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('AM Beige Sand', 850, this)" data-i18n="add-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-color="white" data-season="summer">
+                <div class="image-wrapper" onclick="openImageModal(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1598285514035-7ff10e0eceba?w=600&auto=format&fit=crop" alt="White Sport Hoodie">
+                    <div class="view-icon"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <h3 data-i18n="prod6-title" class="product-title">AM White Sport</h3>
+                <div class="product-meta" data-i18n="prod-meta6">Athletic Cut | Breathable Fabric</div>
+                <span class="price-tag">880 EGP</span>
+                <div class="size-selector">
+                    <span class="size-btn active" onclick="selectSize(this)">L</span>
+                    <span class="size-btn" onclick="selectSize(this)">XL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXXL</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('AM White Sport', 880, this)" data-i18n="add-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-color="black" data-season="winter">
+                <div class="image-wrapper" onclick="openImageModal(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1611312449412-6cefac5dc3e4?w=600&auto=format&fit=crop" alt="Black Edition AM Hoodie">
+                    <div class="view-icon"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <h3 data-i18n="prod7-title" class="product-title">AM Black Edition</h3>
+                <div class="product-meta" data-i18n="prod-meta7">Stealth Look | All-Black Logo</div>
+                <span class="price-tag">880 EGP</span>
+                <div class="size-selector">
+                    <span class="size-btn active" onclick="selectSize(this)">L</span>
+                    <span class="size-btn" onclick="selectSize(this)">XL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXXL</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('AM Black Edition', 880, this)" data-i18n="add-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-color="white" data-season="summer">
+                <div class="image-wrapper" onclick="openImageModal(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1574015974293-817f0ebebb74?w=600&auto=format&fit=crop" alt="White Pure Hoodie">
+                    <div class="view-icon"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <h3 data-i18n="prod8-title" class="product-title">AM White Pure</h3>
+                <div class="product-meta" data-i18n="prod-meta8">Clean Aesthetic | Subtle Branding</div>
+                <span class="price-tag">850 EGP</span>
+                <div class="size-selector">
+                    <span class="size-btn active" onclick="selectSize(this)">L</span>
+                    <span class="size-btn" onclick="selectSize(this)">XL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXXL</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('AM White Pure', 850, this)" data-i18n="add-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-color="blue" data-season="summer">
+                <div class="image-wrapper" onclick="openImageModal(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1512413919-61f22ba54272?w=600&auto=format&fit=crop" alt="Navy Classic Hoodie">
+                    <div class="view-icon"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <h3 data-i18n="prod9-title" class="product-title">AM Navy Classic</h3>
+                <div class="product-meta" data-i18n="prod-meta9">Everyday Essential | Durable Fabric</div>
+                <span class="price-tag">850 EGP</span>
+                <div class="size-selector">
+                    <span class="size-btn active" onclick="selectSize(this)">L</span>
+                    <span class="size-btn" onclick="selectSize(this)">XL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXXL</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('AM Navy Classic', 850, this)" data-i18n="add-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-color="blue" data-season="winter">
+                <div class="image-wrapper" onclick="openImageModal(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=600&auto=format&fit=crop" alt="Royal Blue Hoodie">
+                    <div class="view-icon"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <h3 data-i18n="prod10-title" class="product-title">AM Royal Blue</h3>
+                <div class="product-meta" data-i18n="prod-meta10">Bold Color | Contrast Stitching</div>
+                <span class="price-tag">880 EGP</span>
+                <div class="size-selector">
+                    <span class="size-btn active" onclick="selectSize(this)">L</span>
+                    <span class="size-btn" onclick="selectSize(this)">XL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXXL</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('AM Royal Blue', 880, this)" data-i18n="add-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-color="beige" data-season="winter">
+                <div class="image-wrapper" onclick="openImageModal(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=600&auto=format&fit=crop" alt="Beige Puffer">
+                    <div class="view-icon"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <h3 data-i18n="prod11-title" class="product-title">AM Puffer Beige</h3>
+                <div class="product-meta" data-i18n="prod-meta11">Warm Core | Winter Ready</div>
+                <span class="price-tag">950 EGP</span>
+                <div class="size-selector">
+                    <span class="size-btn active" onclick="selectSize(this)">L</span>
+                    <span class="size-btn" onclick="selectSize(this)">XL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXXL</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('AM Puffer Beige', 950, this)" data-i18n="add-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-color="beige" data-season="summer">
+                <div class="image-wrapper" onclick="openImageModal(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&auto=format&fit=crop" alt="Beige Cozy Hoodie">
+                    <div class="view-icon"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <h3 data-i18n="prod12-title" class="product-title">AM Beige Cozy</h3>
+                <div class="product-meta" data-i18n="prod-meta12">Ultra Soft | Lounge Collection</div>
+                <span class="price-tag">890 EGP</span>
+                <div class="size-selector">
+                    <span class="size-btn active" onclick="selectSize(this)">L</span>
+                    <span class="size-btn" onclick="selectSize(this)">XL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXL</span>
+                    <span class="size-btn" onclick="selectSize(this)">XXXL</span>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart('AM Beige Cozy', 890, this)" data-i18n="add-cart">Add to Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ℹ️ About Us Section -->
+    <section class="about-section" id="about">
+        <div class="section-header">
+            <h2 data-i18n="about-title">About Us</h2>
+            <p data-i18n="about-subtitle">Redefining Global Elegance</p>
+        </div>
+        <div class="about-container">
+            <div class="about-grid">
+                <div class="about-card">
+                    <i class="fa-solid fa-map-location-dot about-icon"></i>
+                    <div class="about-card-info">
+                        <h3 data-i18n="about-loc-title">Our Location</h3>
+                        <p data-i18n="about-loc-desc">Fayoum, Ibshaway, Al-Ramlayah St.</p>
+                    </div>
+                </div>
+                <div class="about-card">
+                    <i class="fa-solid fa-address-book about-icon"></i>
+                    <div class="about-card-info">
+                        <h3 data-i18n="about-contact-title">Contact Us</h3>
+                        <p>
+                            <a href="tel:01002398698">01002398698</a><br>
+                            <a href="tel:01152998910">01152998910</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="am-logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">AM</div>
+        <p data-i18n="footer-tag">Redefining Global Elegance</p>
+        
+        <div style="margin: 40px 0 20px;">
+            <a href="file:///c:/Users/MASTER/Documents/port%20folio/index.html" style="text-decoration: none;">
+                <button class="am-portfolio-btn">
+                    <span class="am-brand">AM</span>
+                    <span data-i18n="portfolio-btn">Explore Projects</span>
+                </button>
+            </a>
+        </div>
+
+        <p style="margin-top:20px; font-size:0.75rem; color:#444; letter-spacing:2px;" data-i18n="footer-rights">© 2026 AM BRAND. All Rights Reserved. | Powered by AM Tech</p>
+    </footer>
+
+    <a href="https://wa.me/201152998910" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ⬆️ Elements -->
+    <button id="topBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"><i class="fas fa-arrow-up"></i></button>
+    <div id="toast">Message</div>
+
+    <!-- 🌙☀️ Dark / Light Mode Toggle -->
+    <button id="themeBtn" onclick="toggleDarkLight()" data-tooltip="Light Mode"><i class="fa-solid fa-moon"></i></button>
+
+    <!-- 🛒 Side Cart Panel -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 data-i18n="cart-title">Your Selection</h3>
+            <i class="fa-solid fa-xmark close-cart" onclick="toggleCart()"></i>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <!-- Items injected here via JS -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="total-price">
+                <span data-i18n="cart-total">Total:</span>
+                <span id="totalPrice">0 EGP</span>
+            </div>
+            
+            <a href="https://wa.me/201152998910" class="cart-btn btn-wa" target="_blank" id="waOrderBtn" onclick="checkoutWhatsApp(event)">
+                <i class="fab fa-whatsapp"></i> <span data-i18n="cart-wa">Order via WhatsApp</span>
+            </a>
+
+            <button class="cart-btn btn-cash" onclick="showCash()">
+                <i class="fa-solid fa-money-bill-wave"></i> <span data-i18n="cart-cash">Pay with Cash</span>
+            </button>
+            <div id="cash-number">Vodafone Cash: 01152998910</div>
+        </div>
+    </div>
+
+    <!-- 💬 Comments System -->
+    <div id="commentBtn" onclick="toggleCommentBox()">
+        <i class="fa-regular fa-comment-dots"></i>
+    </div>
+
+    <div id="commentBox">
+        <h3 data-i18n="comments-title">💬 Comments</h3>
+        <div class="comment-rating-input">
+            <span data-rat="1">★</span><span data-rat="2">★</span><span data-rat="3">★</span><span data-rat="4">★</span><span data-rat="5">★</span>
+        </div>
+        <textarea id="commentInput" data-i18n-placeholder="comments-placeholder" placeholder="Write your comment..."></textarea>
+        <button onclick="addComment()" data-i18n="comments-send">Submit</button>
+        <div id="commentsList"></div>
+    </div>
+
+    <script>
+        // 🛒 Shopping Cart Logic
+        let cart = [];
+        let total = 0;
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('active');
+        }
+
+        function openImageModal(src) {
+            document.getElementById('modalImg').src = src;
+            document.getElementById('imgModal').style.display = 'flex';
+        }
+
+        function selectSize(btn) {
+            let siblings = btn.parentElement.children;
+            for(let i=0; i<siblings.length; i++) {
+                siblings[i].classList.remove('active');
+            }
+            btn.classList.add('active');
+        }
+
+        function addToCart(name, price, btn) {
+            const sizeBtn = btn.parentElement.querySelector('.size-selector .size-btn.active');
+            const sizeValue = sizeBtn ? sizeBtn.innerText : "";
+            
+            // Extract the product title key or text for translation
+            const card = btn.closest('.product-card');
+            const titleEl = card.querySelector('.product-title');
+            const translationKey = titleEl.getAttribute('data-i18n');
+
+            cart.push({
+                id: translationKey,
+                name: name,
+                price: price,
+                size: sizeValue
+            });
+
+            total += price;
+            updateUI();
+            
+            if(!document.getElementById('cartSidebar').classList.contains('active')) {
+                toggleCart();
+            }
+            
+            const cartIcon = document.querySelector('.cart-icon');
+            cartIcon.style.transform = "scale(1.2)";
+            setTimeout(() => {
+                cartIcon.style.transform = "scale(1)";
+            }, 300);
+            
+            // Visual feedback on the button
+            showToast("added-toast");
+        }
+
+        function removeFromCart(index) {
+            total -= cart[index].price;
+            cart.splice(index, 1);
+            updateUI();
+        }
+
+        function updateUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            document.getElementById('totalPrice').innerText = total + " EGP";
+            
+            const itemsDiv = document.getElementById('cartItems');
+            itemsDiv.innerHTML = '';
+            cart.forEach((item, index) => {
+                const itemName = currentLang === 'ar' && translations.ar[item.id] ? translations.ar[item.id] : (item.name || item.id);
+                const displayTitle = itemName + (item.size ? (currentLang === 'ar' ? " - مقاس: " : " - Size: ") + item.size : "");
+
+                itemsDiv.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-header">
+                            <span style="font-weight: 500; letter-spacing: 1px; color: var(--text-offwhite);">${displayTitle}</span>
+                            <i class="fa-solid fa-trash-can cart-item-remove" onclick="removeFromCart(${index})"></i>
+                        </div>
+                        <div class="cart-item-info">
+                            <span style="color: var(--accent-gold); font-weight: bold;">${item.price} EGP</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function checkoutWhatsApp(event) {
+            event.preventDefault();
+            if (cart.length === 0) {
+                showToast("toast-cart-empty");
+                return;
+            }
+            
+            let message = "";
+            if (currentLang === 'ar') {
+                message = "السلام عليكم، أود طلب المنتجات التالية من متجر AM:\n\n";
+                cart.forEach((item, index) => {
+                    const itemName = translations.ar[item.id] || item.name || item.id;
+                    const itemSize = item.size ? ` (مقاس: ${item.size})` : "";
+                    message += `${index + 1}- ${itemName}${itemSize} - بسعر ${item.price} EGP\n`;
+                });
+                message += `\nالإجمالي: ${total} EGP`;
+            } else {
+                message = "Hello, I would like to order the following products from AM:\n\n";
+                cart.forEach((item, index) => {
+                    const itemName = translations.en[item.id] || item.name || item.id;
+                    const itemSize = item.size ? ` (Size: ${item.size})` : "";
+                    message += `${index + 1}- ${itemName}${itemSize} - Price ${item.price} EGP\n`;
+                });
+                message += `\nTotal: ${total} EGP`;
+            }
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/201152998910?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function showCash() {
+            const el = document.getElementById('cash-number');
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Translations Dictionary
+        const translations = {
+            en: {
+                "nav-home": "Home", "nav-collection": "Collection", "nav-world": "World of AM", "nav-about": "About Us", "nav-cart": "Cart",
+                "hero-sub": "AM: Redefining Global Elegance", "hero-title": "Own Your Style.", "hero-desc": "This is not just fashion. This is a testament to comfort and distinction.", "hero-btn": "Discover the Collection",
+                "sec-title": "The Essential Line", "sec-desc": "Meticulously crafted for the discerning individual",
+                "prod1-title": "AM Signature Black", "prod2-title": "AM Signature White", "prod3-title": "AM Midnight Blue",
+                "prod4-title": "AM Black Oversize", "prod5-title": "AM Beige Sand", "prod6-title": "AM White Sport",
+                "prod7-title": "AM Black Edition", "prod8-title": "AM White Pure", "prod9-title": "AM Navy Classic",
+                "prod10-title": "AM Royal Blue", "prod11-title": "AM Puffer Beige", "prod12-title": "AM Beige Cozy",
+                "prod-meta1": "Premium Cotton | Gold Embroidery", "prod-meta2": "Premium Cotton | Silver Embroidery", "prod-meta3": "Premium Cotton | Tone-on-Tone",
+                "prod-meta4": "Streetwear Fit | Minimalist Text", "prod-meta5": "Desert Tone | Supreme Comfort", "prod-meta6": "Athletic Cut | Breathable Fabric",
+                "prod-meta7": "Stealth Look | All-Black Logo", "prod-meta8": "Clean Aesthetic | Subtle Branding", "prod-meta9": "Everyday Essential | Durable Fabric",
+                "prod-meta10": "Bold Color | Contrast Stitching", "prod-meta11": "Warm Core | Winter Ready", "prod-meta12": "Ultra Soft | Lounge Collection",
+                "add-cart": "Add to Cart",
+                "search-placeholder": "Search by model, color, or price...", "filter-all": "All", "filter-winter": "❄️ Winter", "filter-summer": "☀️ Summer",
+                "cart-title": "Your Selection", "cart-total": "Total:", "cart-wa": "Order via WhatsApp", "cart-cash": "Pay with Cash",
+                "portfolio-btn": "Explore Projects",
+
+                "toast-success": "Message Sent Successfully ✓", "toast-error": "Please fill all fields ❌",
+                "footer-tag": "Redefining Global Elegance", "footer-rights": "© 2026 AM BRAND. All Rights Reserved. | Powered by AM Tech",
+                "comments-title": "💬 Comments", "comments-placeholder": "Write your comment...", "comments-send": "Submit", "toast-comment": "Comment added ✓",
+                "added-toast": "Added to Cart ✓", "toast-cart-empty": "Your cart is empty! ❌",
+                "about-title": "About Us",
+                "about-subtitle": "Redefining Global Elegance",
+                "about-loc-title": "Our Location",
+                "about-loc-desc": "Fayoum, Ibshaway, Al-Ramlayah St.",
+                "about-contact-title": "Contact Us"
+            },
+            ar: {
+                "nav-home": "الرئيسية", "nav-collection": "المجموعة", "nav-world": "عالم AM", "nav-about": "من نحن", "nav-cart": "عربة التسوق",
+                "hero-sub": "AM: إعادة تعريف الأناقة العالمية", "hero-title": "امتلك أسلوبك.", "hero-desc": "هذا ليس مجرد أزياء. هذا دليل على الراحة والتميز.", "hero-btn": "اكتشف المجموعة",
+                "sec-title": "المجموعة الأساسية", "sec-desc": "مصممة بعناية فائقة للشخصيات المميزة",
+                "prod1-title": "AM أسود أصلي", "prod2-title": "AM أبيض أصلي", "prod3-title": "AM أزرق منتصف الليل",
+                "prod4-title": "AM أسود أوفر سايز", "prod5-title": "AM بيج رملي", "prod6-title": "AM أبيض رياضي",
+                "prod7-title": "AM أسود قاتم", "prod8-title": "AM أبيض ناصع", "prod9-title": "AM كحلي كلاسيك",
+                "prod10-title": "AM أزرق ملكي", "prod11-title": "AM بيج شتوي", "prod12-title": "AM بيج مريح",
+                "prod-meta1": "قطن ممتاز | تطريز ذهبي", "prod-meta2": "قطن ممتاز | تطريز فضي", "prod-meta3": "قطن ممتاز | نفس الدرجة",
+                "prod-meta4": "مقاس استريت | تصميم بسيط", "prod-meta5": "لون صحراوي | راحة فائقة", "prod-meta6": "قصة رياضية | قماش يتنفس",
+                "prod-meta7": "مظهر خفي | شعار أسود بالكامل", "prod-meta8": "مظهر نقي | تصميم هادئ", "prod-meta9": "أساسي يومي | قماش متين",
+                "prod-meta10": "لون جريء | خياطة متباينة", "prod-meta11": "دافئ من الداخل | جاهز للشتاء", "prod-meta12": "نعومة فائقة | مجموعة الاسترخاء",
+                "add-cart": "أضف إلى السلة",
+                "search-placeholder": "ابحث عن موديل، لون، أو سعر...", "filter-all": "الكل", "filter-winter": "❄️ الشتاء", "filter-summer": "☀️ الصيف",
+                "cart-title": "اختياراتك", "cart-total": "الإجمالي:", "cart-wa": "اطلب عبر واتساب", "cart-cash": "الدفع كاش",
+                "portfolio-btn": "استكشف المشاريع",
+
+                "toast-success": "تم إرسال رسالتك بنجاح ✓", "toast-error": "يرجى إكمال الحقول ❌",
+                "footer-tag": "إعادة تعريف الأناقة العالمية", "footer-rights": "© 2026 علامة AM. جميع الحقوق محفوظة | تطوير AM Tech",
+                "comments-title": "💬 التعليقات", "comments-placeholder": "اكتب تعليقك...", "comments-send": "إرسال", "toast-comment": "تمت إضافة التعليق ✓",
+                "added-toast": "تمت الإضافة للسلة ✓", "toast-cart-empty": "سلة المشتريات فارغة! ❌",
+                "about-title": "من نحن",
+                "about-subtitle": "إعادة تعريف الأناقة العالمية",
+                "about-loc-title": "موقعنا",
+                "about-loc-desc": "الفيوم، إبشواي، شارع الرملايه",
+                "about-contact-title": "اتصل بنا"
+            }
+        };
+
+        let currentLang = localStorage.getItem('am_lang') || 'en';
+        function toggleLang(skipSwap = false) {
+            if (skipSwap !== true) {
+                currentLang = currentLang === 'en' ? 'ar' : 'en';
+                localStorage.setItem('am_lang', currentLang);
+            }
+            
+            document.body.style.direction = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.body.style.fontFamily = currentLang === 'ar' ? "'Cairo', sans-serif" : "var(--font-sans)";
+            
+            // UI spacing adjustments for Arabic
+            const navLogo = document.querySelector('.nav-logo');
+            const langSwitch = document.querySelector('.lang-switch');
+            const amBrand = document.querySelector('.am-brand');
+            if (currentLang === 'ar') {
+                navLogo.style.marginRight = '0';
+                navLogo.style.marginLeft = 'auto';
+                langSwitch.style.marginRight = '20px';
+                langSwitch.style.marginLeft = '0';
+                if(amBrand) {
+                    amBrand.style.borderRight = 'none';
+                    amBrand.style.paddingRight = '0';
+                    amBrand.style.borderLeft = '1px solid #444';
+                    amBrand.style.paddingLeft = '12px';
+                }
+            } else {
+                navLogo.style.marginRight = 'auto';
+                navLogo.style.marginLeft = '0';
+                langSwitch.style.marginRight = '0';
+                langSwitch.style.marginLeft = '20px';
+                if(amBrand) {
+                    amBrand.style.borderLeft = 'none';
+                    amBrand.style.paddingLeft = '0';
+                    amBrand.style.borderRight = '1px solid #444';
+                    amBrand.style.paddingRight = '12px';
+                }
+            }
+
+            // Update text based on data-i18n attributes
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if(translations[currentLang][key]) {
+                    el.innerText = translations[currentLang][key];
+                }
+            });
+
+            // Update placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if(translations[currentLang][key]) {
+                    el.placeholder = translations[currentLang][key];
+                }
+            });
+
+            // Re-render cart UI to translate items
+            updateUI();
+
+            // Re-render user profile if signed in to update language string
+            const savedUser = localStorage.getItem("am_user");
+            if (savedUser) {
+                try {
+                    renderUserProfile(JSON.parse(savedUser));
+                } catch(e) {}
+            }
+        }
+
+        // Apply saved language preference on load
+        toggleLang(true);
+
+        // 🔍 Advanced Search & Season Filter Logic
+        let activeSeasonFilter = 'all';
+
+        function updateProductVisibility() {
+            let input = document.getElementById('amSearch').value.toLowerCase();
+            let cards = document.getElementsByClassName('product-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                let text = cards[i].innerText.toLowerCase();
+                let matchesSearch = text.includes(input);
+                let matchesSeason = (activeSeasonFilter === 'all' || cards[i].getAttribute('data-season') === activeSeasonFilter);
+
+                if (matchesSearch && matchesSeason) {
+                    cards[i].classList.remove('hidden');
+                } else {
+                    cards[i].classList.add('hidden');
+                }
+            }
+        }
+
+        function searchProducts() { updateProductVisibility(); }
+
+        function filterSeason(season, btn) {
+            activeSeasonFilter = season;
+            document.querySelectorAll('.filter-container .filter-nav-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            updateProductVisibility();
+        }
+
+        // ⏳ Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById("loader");
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.display = "none", 800);
+        });
+
+        // ⬆️ Scroll Top button
+        window.addEventListener('scroll', () => {
+            const topBtn = document.getElementById("topBtn");
+            if(window.scrollY > 300) {
+                topBtn.classList.add("visible");
+            } else {
+                topBtn.classList.remove("visible");
+            }
+        });
+
+        // 🍞 Toast
+        function showToast(msgKey, isDirectText = false) {
+            let t = document.getElementById("toast");
+            t.innerText = isDirectText ? msgKey : (translations[currentLang][msgKey] || msgKey);
+            t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 3000);
+        }
+
+
+
+        // 💬 Comments Logic
+        let currentUserId = localStorage.getItem("am_uid");
+        if(!currentUserId) {
+            currentUserId = 'uid_' + Math.random().toString(36).substr(2, 9);
+            localStorage.setItem("am_uid", currentUserId);
+        }
+
+        let selectedCommentRating = 5;
+        const commentStars = document.querySelectorAll(".comment-rating-input span");
+        function updateCommentStarsUI(rating) {
+            commentStars.forEach((s, i) => {
+                s.classList.toggle("active", i < rating);
+            });
+        }
+        updateCommentStarsUI(selectedCommentRating);
+
+        commentStars.forEach(star => {
+            star.onclick = () => {
+                selectedCommentRating = Number(star.dataset.rat);
+                updateCommentStarsUI(selectedCommentRating);
+            }
+        });
+
+        function toggleCommentBox() {
+            const box = document.getElementById("commentBox");
+            if (box.style.display === "block") {
+                box.style.display = "none";
+            } else {
+                box.style.display = "block";
+            }
+        }
+
+        function loadComments() {
+            const saved = JSON.parse(localStorage.getItem("am_comments")) || [];
+            document.getElementById("commentsList").innerHTML = "";
+            saved.forEach(c => showComment(c));
+        }
+
+        function addComment() {
+            const input = document.getElementById("commentInput");
+            const text = input.value.trim();
+
+            if (text === "") return;
+
+            let comments = JSON.parse(localStorage.getItem("am_comments")) || [];
+            const newComment = {
+                id: Date.now(),
+                text: text,
+                rating: selectedCommentRating,
+                authorId: currentUserId
+            };
+            comments.push(newComment);
+            localStorage.setItem("am_comments", JSON.stringify(comments));
+
+            showComment(newComment);
+
+            input.value = "";
+            selectedCommentRating = 5;
+            updateCommentStarsUI(5);
+            showToast("toast-comment");
+        }
+
+        function deleteComment(id) {
+            let comments = JSON.parse(localStorage.getItem("am_comments")) || [];
+            comments = comments.filter(c => typeof c !== 'object' || c.id !== id);
+            localStorage.setItem("am_comments", JSON.stringify(comments));
+
+            const el = document.getElementById("cmt-" + id);
+            if(el) el.remove();
+        }
+
+        function showComment(commentData) {
+            if(typeof commentData === "string") {
+                // Handle legacy comments
+                commentData = { id: Date.now() + Math.random(), text: commentData, rating: 5, authorId: 'legacy' };
+            }
+
+            const list = document.getElementById("commentsList");
+
+            const div = document.createElement("div");
+            div.className = "comment-item";
+            div.id = "cmt-" + commentData.id;
+
+            let starsHtml = "";
+            for(let i=0; i<5; i++) {
+                starsHtml += `<span style="color: ${i < commentData.rating ? 'var(--accent-gold)' : '#444'};">★</span>`;
+            }
+
+            let deleteBtnHtml = "";
+            if(commentData.authorId === currentUserId) {
+                deleteBtnHtml = `<span class="delete-cmt" onclick="deleteComment(${commentData.id})" title="Delete Comment">🗑️</span>`;
+            }
+
+            div.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                    <div class="cmt-stars">${starsHtml}</div>
+                    ${deleteBtnHtml}
+                </div>
+                <div>${commentData.text}</div>
+            `;
+
+            list.prepend(div);
+        }
+
+        window.addEventListener('load', loadComments);
+
+        // Add scroll-based fade-in effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { 
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            document.querySelectorAll('.product-card, .section-header').forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = `opacity 0.8s ease-out, transform 0.8s ease-out`;
+                el.style.transitionDelay = `${index * 0.1}s`;
+                observer.observe(el);
+            });
+            
+            // Add smooth background shrink to header on scroll
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 50) {
+                    header.style.padding = '10px 8%';
+                    header.style.background = isLightMode ? 'rgba(245,240,234,0.98)' : 'rgba(0,0,0,0.95)';
+                } else {
+                    header.style.padding = '20px 8%';
+                    header.style.background = isLightMode ? 'rgba(245,240,234,0.92)' : 'rgba(0,0,0,0.9)';
+                }
+            });
+        });
+
+        // 🌙☀️ Dark / Light Mode Toggle
+        let isLightMode = localStorage.getItem('am_light_mode') === 'true';
+
+        function toggleDarkLight() {
+            const btn = document.getElementById('themeBtn');
+            const icon = btn.querySelector('i');
+
+            // Animate button spin
+            btn.classList.add('switching');
+            setTimeout(() => {
+                isLightMode = !isLightMode;
+                applyCurrentMode();
+                btn.classList.remove('switching');
+            }, 250);
+        }
+
+        function applyCurrentMode() {
+            const btn = document.getElementById('themeBtn');
+            const icon = btn.querySelector('i');
+            const header = document.querySelector('header');
+
+            if (isLightMode) {
+                document.body.classList.add('light-mode');
+                icon.className = 'fa-solid fa-sun';
+                btn.setAttribute('data-tooltip', 'Dark Mode');
+                // Update header JS-controlled background for light mode
+                if (window.scrollY > 50) {
+                    header.style.background = 'rgba(245,240,234,0.98)';
+                } else {
+                    header.style.background = 'rgba(245,240,234,0.92)';
+                }
+            } else {
+                document.body.classList.remove('light-mode');
+                icon.className = 'fa-solid fa-moon';
+                btn.setAttribute('data-tooltip', 'Light Mode');
+                // Restore dark header
+                if (window.scrollY > 50) {
+                    header.style.background = 'rgba(0,0,0,0.95)';
+                } else {
+                    header.style.background = 'rgba(0,0,0,0.9)';
+                }
+            }
+
+            localStorage.setItem('am_light_mode', isLightMode);
+        }
+
+        // Apply saved mode on load
+        applyCurrentMode();
+
+        // 🔑 Google Identity Services & Auth Logic
+        function handleCredentialResponse(response) {
+            try {
+                const responsePayload = parseJwt(response.credential);
+                const userData = {
+                    name: responsePayload.name,
+                    email: responsePayload.email,
+                    picture: responsePayload.picture,
+                    sub: responsePayload.sub
+                };
+                localStorage.setItem("am_user", JSON.stringify(userData));
+                renderUserProfile(userData);
+                console.log("دخول ناجح من: " + responsePayload.email);
+                showToast(currentLang === 'ar' ? `أهلاً بك، ${responsePayload.name} 👋` : `Welcome, ${responsePayload.name} 👋`, true);
+            } catch (e) {
+                console.error("Google Sign-In Error:", e);
+            }
+        }
+
+        function parseJwt(token) {
+            var base64Url = token.split('.')[1];
+            var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            var jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
+                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(''));
+            return JSON.parse(jsonPayload);
+        }
+
+        function renderUserProfile(userData) {
+            const container = document.getElementById("user-profile");
+            if (!container) return;
+            const prefix = currentLang === 'ar' ? 'أهلاً، ' : 'Welcome, ';
+
+            container.innerHTML = `
+                <div class="user-avatar-wrap" title="${userData.email}">
+                    <img src="${userData.picture}" alt="${userData.name}" class="user-avatar-img">
+                    <span class="user-name-text">${prefix}${userData.name}</span>
+                </div>
+                <button class="logout-btn" onclick="signOutUser()" title="${currentLang === 'ar' ? 'تسجيل الخروج' : 'Sign Out'}">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            `;
+        }
+
+        function signOutUser() {
+            localStorage.removeItem("am_user");
+            location.reload();
+        }
+
+        function checkSavedUser() {
+            const savedUser = localStorage.getItem("am_user");
+            if (savedUser) {
+                try {
+                    const userData = JSON.parse(savedUser);
+                    renderUserProfile(userData);
+                } catch(e) {}
+            }
+        }
+
+        // Restore user profile state on page load
+        document.addEventListener("DOMContentLoaded", checkSavedUser);
+    </script>
+</body>
+</html>
