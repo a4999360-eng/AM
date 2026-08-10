@@ -1078,7 +1078,7 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            transition: opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.5s;
+            transition: opacity 0.25s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.25s;
             opacity: 1;
             visibility: visible;
         }
@@ -1088,9 +1088,37 @@
         }
 
         #authWall.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+            display: none !important;
+        }
+
+        .auth-skip-btn {
+            margin-top: 25px;
+            background: transparent;
+            border: 1px dashed rgba(var(--accent-gold-rgb), 0.5);
+            color: var(--accent-gold);
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .auth-skip-btn:hover {
+            background: rgba(var(--accent-gold-rgb), 0.15);
+            border-style: solid;
+            border-color: var(--accent-gold);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(var(--accent-gold-rgb), 0.3);
         }
 
         .auth-card {
@@ -1313,7 +1341,7 @@
 </head>
 <body>
 
-    <!-- 🔒 Mandatory Google Authentication Lock Wall (Shown until signed in) -->
+    <!-- 🔒 Mandatory Google Authentication Lock Wall (Shown until signed in or skipped) -->
     <div id="authWall">
         <div class="auth-card">
             <div class="am-logo auth-logo">AM</div>
@@ -1322,6 +1350,12 @@
             
             <div class="auth-gbtn-wrap">
                 <div class="g_id_signin" data-type="standard" data-shape="pill" data-theme="filled_black" data-text="signin_with" data-size="large" data-logo_alignment="left"></div>
+            </div>
+
+            <div>
+                <button class="auth-skip-btn" onclick="skipAuthAndEnter()" data-i18n="auth-skip">
+                    Skip & Enter as Guest ➔
+                </button>
             </div>
         </div>
     </div>
@@ -1907,7 +1941,8 @@
                 "about-loc-desc": "Fayoum, Ibshaway, Al-Ramlayah St.",
                 "about-contact-title": "Contact Us",
                 "auth-title": "Welcome to AM",
-                "auth-subtitle": "Please sign in with Google first to access the store"
+                "auth-subtitle": "Please sign in with Google first to access the store",
+                "auth-skip": "Skip & Enter as Guest ➔"
             },
             ar: {
                 "nav-home": "الرئيسية", "nav-collection": "المجموعة", "nav-world": "عالم AM", "nav-about": "من نحن", "nav-cart": "عربة التسوق",
@@ -1936,9 +1971,45 @@
                 "about-loc-desc": "الفيوم، إبشواي، شارع الرملايه",
                 "about-contact-title": "اتصل بنا",
                 "auth-title": "أهلاً بك في AM",
-                "auth-subtitle": "يرجى تسجيل الدخول باستخدام حساب جوجل أولاً للوصول إلى المتجر"
+                "auth-subtitle": "يرجى تسجيل الدخول باستخدام حساب جوجل أولاً للوصول إلى المتجر",
+                "auth-skip": "تخطي والمتابعة كزائر ➔"
             }
         };
+
+        // 🌙☀️ Dark / Light Mode (declared early so toggleLang can use isLightMode)
+        let isLightMode = localStorage.getItem('am_light_mode') === 'true';
+
+        function applyCurrentMode() {
+            const header = document.querySelector('header');
+            const menuThemeIcon = document.getElementById('menuThemeIcon');
+            const menuThemeText = document.getElementById('menuThemeText');
+
+            if (isLightMode) {
+                document.body.classList.add('light-mode');
+                if (menuThemeIcon) menuThemeIcon.className = 'fa-solid fa-sun';
+                if (menuThemeText) menuThemeText.innerText = currentLang === 'ar' ? 'الوضع المضيء' : 'Light Mode';
+                if (header) header.style.background = window.scrollY > 50 ? 'rgba(245,240,234,0.98)' : 'rgba(245,240,234,0.92)';
+            } else {
+                document.body.classList.remove('light-mode');
+                if (menuThemeIcon) menuThemeIcon.className = 'fa-solid fa-moon';
+                if (menuThemeText) menuThemeText.innerText = currentLang === 'ar' ? 'الوضع الداكن' : 'Dark Mode';
+                if (header) header.style.background = window.scrollY > 50 ? 'rgba(0,0,0,0.95)' : 'rgba(0,0,0,0.9)';
+            }
+            localStorage.setItem('am_light_mode', isLightMode);
+        }
+
+        function toggleDarkLight() {
+            isLightMode = !isLightMode;
+            applyCurrentMode();
+        }
+
+        // ⚙️ Settings Gear Widget Toggle
+        function toggleSettingsMenu() {
+            const menu = document.getElementById("settingsMenu");
+            const btn = document.getElementById("gearBtn");
+            if (menu) menu.classList.toggle("active");
+            if (btn) btn.classList.toggle("active");
+        }
 
         let currentLang = localStorage.getItem('am_lang') || 'en';
         function toggleLang(skipSwap = false) {
@@ -2047,11 +2118,13 @@
             updateProductVisibility();
         }
 
-        // ⏳ Loader
+        // ⏳ Loader & Site Unlock
         window.addEventListener('load', () => {
             const loader = document.getElementById("loader");
-            loader.style.opacity = '0';
-            setTimeout(() => loader.style.display = "none", 800);
+            if (loader && !localStorage.getItem("am_user") && !sessionStorage.getItem("am_guest")) {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = "none", 400);
+            }
         });
 
         // ⬆️ Scroll Top button
@@ -2216,14 +2289,7 @@
             });
         });
 
-        // ⚙️ Settings Gear Widget Toggle
-        function toggleSettingsMenu() {
-            const menu = document.getElementById("settingsMenu");
-            const btn = document.getElementById("gearBtn");
-            if (menu) menu.classList.toggle("active");
-            if (btn) btn.classList.toggle("active");
-        }
-
+        // Close settings menu on outside click
         document.addEventListener("click", (e) => {
             const widget = document.querySelector(".settings-widget");
             if (widget && !widget.contains(e.target)) {
@@ -2234,47 +2300,27 @@
             }
         });
 
-        // 🌙☀️ Dark / Light Mode Toggle
-        let isLightMode = localStorage.getItem('am_light_mode') === 'true';
-
-        function toggleDarkLight() {
-            const gearBtn = document.getElementById('gearBtn');
-            if (gearBtn) gearBtn.classList.add('switching');
-            setTimeout(() => {
-                isLightMode = !isLightMode;
-                applyCurrentMode();
-                if (gearBtn) gearBtn.classList.remove('switching');
-            }, 250);
-        }
-
-        function applyCurrentMode() {
-            const header = document.querySelector('header');
-            const menuThemeIcon = document.getElementById('menuThemeIcon');
-            const menuThemeText = document.getElementById('menuThemeText');
-
-            if (isLightMode) {
-                document.body.classList.add('light-mode');
-                if (menuThemeIcon) menuThemeIcon.className = 'fa-solid fa-sun';
-                if (menuThemeText) menuThemeText.innerText = currentLang === 'ar' ? 'الوضع المضيء' : 'Light Mode';
-                if (header) {
-                    header.style.background = window.scrollY > 50 ? 'rgba(245,240,234,0.98)' : 'rgba(245,240,234,0.92)';
-                }
-            } else {
-                document.body.classList.remove('light-mode');
-                if (menuThemeIcon) menuThemeIcon.className = 'fa-solid fa-moon';
-                if (menuThemeText) menuThemeText.innerText = currentLang === 'ar' ? 'الوضع الداكن' : 'Dark Mode';
-                if (header) {
-                    header.style.background = window.scrollY > 50 ? 'rgba(0,0,0,0.95)' : 'rgba(0,0,0,0.9)';
-                }
-            }
-
-            localStorage.setItem('am_light_mode', isLightMode);
-        }
-
         // Apply saved mode on load
         applyCurrentMode();
 
-        // 🔑 Google Identity Services & Auth Logic
+        // 🔓 Site Unlock Helper
+        function unlockSite() {
+            const authWall = document.getElementById("authWall");
+            const loader = document.getElementById("loader");
+
+            if (authWall) {
+                authWall.classList.add("hidden");
+                authWall.style.opacity = "0";
+                authWall.style.pointerEvents = "none";
+                authWall.style.display = "none";
+            }
+            if (loader) {
+                loader.style.opacity = "0";
+                loader.style.display = "none";
+            }
+            document.body.style.overflow = "auto";
+        }
+
         function triggerGoogleSignIn() {
             if (window.google && google.accounts && google.accounts.id) {
                 google.accounts.id.prompt();
@@ -2291,12 +2337,14 @@
                     sub: responsePayload.sub
                 };
                 localStorage.setItem("am_user", JSON.stringify(userData));
+                sessionStorage.removeItem("am_guest");
                 renderUserProfile(userData);
-                checkSavedUser();
+                unlockSite();
                 console.log("دخول ناجح من: " + responsePayload.email);
                 showToast(currentLang === 'ar' ? `أهلاً بك، ${responsePayload.name} 👋` : `Welcome, ${responsePayload.name} 👋`, true);
             } catch (e) {
                 console.error("Google Sign-In Error:", e);
+                unlockSite();
             }
         }
 
@@ -2328,22 +2376,44 @@
 
         function signOutUser() {
             localStorage.removeItem("am_user");
+            sessionStorage.removeItem("am_guest");
             location.reload();
+        }
+
+        function skipAuthAndEnter() {
+            sessionStorage.setItem("am_guest", "true");
+            unlockSite();
+            showToast(currentLang === 'ar' ? 'مرحباً بك كزائر في متجر AM 👋' : 'Welcome to AM Store 👋', true);
         }
 
         function checkSavedUser() {
             const savedUser = localStorage.getItem("am_user");
-            const authWall = document.getElementById("authWall");
+            const guestUser = sessionStorage.getItem("am_guest");
+
             if (savedUser) {
                 try {
                     const userData = JSON.parse(savedUser);
                     renderUserProfile(userData);
-                    if (authWall) authWall.classList.add("hidden");
+                    unlockSite();
                 } catch(e) {
-                    if (authWall) authWall.classList.remove("hidden");
+                    if (guestUser) {
+                        unlockSite();
+                    } else {
+                        const authWall = document.getElementById("authWall");
+                        if (authWall) {
+                            authWall.classList.remove("hidden");
+                            authWall.style.display = "flex";
+                        }
+                    }
                 }
+            } else if (guestUser) {
+                unlockSite();
             } else {
-                if (authWall) authWall.classList.remove("hidden");
+                const authWall = document.getElementById("authWall");
+                if (authWall) {
+                    authWall.classList.remove("hidden");
+                    authWall.style.display = "flex";
+                }
             }
         }
 
