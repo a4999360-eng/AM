@@ -447,7 +447,7 @@
         }
         .whatsapp-float:hover { transform: scale(1.1); background-color: #128c7e; color: #fff; }
 
-        /* --- 👤 User Profile & Google Sign-In --- */
+        /* --- 👤 User Profile & Luxury Circular Login Icon --- */
         .header-actions {
             display: flex;
             align-items: center;
@@ -460,37 +460,84 @@
             gap: 10px;
         }
 
-        .user-avatar-wrap {
+        /* 🔘 Concise & Attractive Circular Login Icon Button */
+        .login-circle-btn {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid var(--accent-gold);
+            color: var(--accent-gold);
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 5px 14px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(var(--accent-gold-rgb), 0.3);
-            border-radius: 30px;
-            transition: var(--transition-smooth);
-            backdrop-filter: blur(5px);
+            justify-content: center;
+            font-size: 1.15rem;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
         }
 
-        .user-avatar-wrap:hover {
-            border-color: var(--accent-gold);
+        .login-circle-btn:hover {
+            transform: scale(1.1);
+            background: var(--accent-gold);
+            color: #000000;
+            box-shadow: 0 0 20px rgba(var(--accent-gold-rgb), 0.7);
+            border-color: #ffffff;
+        }
+
+        /* Embedded Google Sign-In wrapper for seamless click capture */
+        .g-id-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.001;
+            overflow: hidden;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .g-id-wrapper iframe {
+            transform: scale(1.4);
+            border-radius: 50% !important;
+            cursor: pointer !important;
+        }
+
+        /* 🖼️ Circular Signed-in User Avatar */
+        .user-avatar-wrap-circle {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-gold);
+            padding: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
             box-shadow: 0 0 12px rgba(var(--accent-gold-rgb), 0.3);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .user-avatar-wrap-circle:hover {
+            transform: scale(1.08);
+            border-color: #ffffff;
+            box-shadow: 0 0 18px rgba(var(--accent-gold-rgb), 0.6);
         }
 
         .user-avatar-img {
-            width: 32px;
-            height: 32px;
+            width: 100%;
+            height: 100%;
             border-radius: 50%;
-            border: 1.5px solid var(--accent-gold);
             object-fit: cover;
-        }
-
-        .user-name-text {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-white);
-            letter-spacing: 0.5px;
-            font-family: inherit;
         }
 
         .logout-btn {
@@ -498,8 +545,8 @@
             border: 1px solid rgba(255, 77, 77, 0.3);
             color: #ff4d4d;
             border-radius: 50%;
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             cursor: pointer;
             font-size: 0.85rem;
             display: flex;
@@ -511,8 +558,8 @@
         .logout-btn:hover {
             background: #ff4d4d;
             color: #fff;
-            box-shadow: 0 0 10px rgba(255, 77, 77, 0.4);
-            transform: scale(1.05);
+            box-shadow: 0 0 12px rgba(255, 77, 77, 0.5);
+            transform: scale(1.08);
         }
 
         /* --- 🛒 Side Cart Panel --- */
@@ -730,80 +777,444 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Responsive */
-        @media (max-width: 992px) {
-            .hero h1 { font-size: 3.2rem; }
-            .hero p { font-size: 1.1rem; }
-        }
-        @media (max-width: 768px) {
-            header { padding: 15px 5%; }
-            .logo { font-size: 1.8rem; }
-            .nav-links { display: none; } /* Hide nav on mobile for simplicity */
-            .hero h1 { font-size: 2.5rem; letter-spacing: 4px; }
-            .hero p { font-size: 1rem; }
-            .luxury-btn { padding: 15px 35px; }
-            .product-card img { height: auto; }
-        }
-
-
-        /* --- 🌙☀️ Dark / Light Mode Toggle Button --- */
-        #themeBtn {
-            position: fixed;
-            bottom: 100px;
-            left: 30px;
-            background: var(--bg-dark-card);
+        /* 📱 Mobile Menu Toggle Button & Overlay */
+        .mobile-menu-btn {
+            display: none;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid var(--accent-gold);
             color: var(--accent-gold);
-            border: 1px solid var(--accent-gold);
-            font-size: 20px;
+            font-size: 1.2rem;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+            backdrop-filter: blur(5px);
+        }
+
+        .mobile-menu-btn:hover, .mobile-menu-btn.active {
+            background: var(--accent-gold);
+            color: #000000;
+            box-shadow: 0 0 15px rgba(var(--accent-gold-rgb), 0.6);
+            transform: scale(1.08);
+        }
+
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 998;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .nav-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ============================================================ */
+        /* 📱💻 COMPREHENSIVE RESPONSIVE DESIGN FOR ALL SCREENS */
+        /* ============================================================ */
+
+        /* 🖥️ Large Desktops & 4K Displays (>= 1440px) */
+        @media (min-width: 1440px) {
+            header { padding: 22px 10%; }
+            .hero h1 { font-size: 5.2rem; }
+            .hero p { font-size: 1.4rem; max-width: 850px; }
+            .product-grid { grid-template-columns: repeat(4, 1fr); gap: 45px; }
+            .collection, .about-section { padding: 140px 10%; }
+        }
+
+        /* 💻 Standard Laptops & Desktops (1025px - 1439px) */
+        @media (min-width: 1025px) and (max-width: 1439px) {
+            header { padding: 20px 6%; }
+            .product-grid { grid-template-columns: repeat(3, 1fr); gap: 35px; }
+            .collection, .about-section { padding: 110px 6%; }
+        }
+
+        /* 📱 Tablets & Small Laptops (769px - 1024px) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            header { padding: 18px 5%; }
+            .nav-links li { margin-left: 22px; }
+            .nav-links a { font-size: 0.75rem; letter-spacing: 1.5px; }
+            .hero h1 { font-size: 3.6rem; }
+            .hero p { font-size: 1.15rem; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+            .product-card img { height: 340px; }
+            .collection, .about-section { padding: 100px 5%; }
+        }
+
+        /* 📱 Mobile Devices & Small Tablets (<= 768px) */
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: flex; }
+            
+            header {
+                padding: 14px 5%;
+                justify-content: space-between;
+            }
+
+            .am-logo.nav-logo {
+                font-size: 1.8rem;
+            }
+
+            /* Mobile Navigation Drawer */
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                max-width: 85vw;
+                height: 100vh;
+                background: var(--cart-bg);
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 28px;
+                padding: 40px 20px;
+                transition: right 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+                box-shadow: -10px 0 30px rgba(0,0,0,0.6);
+                z-index: 999;
+                border-left: 1px solid rgba(var(--accent-gold-rgb), 0.2);
+            }
+
+            body[style*="direction: rtl"] .nav-links, html[dir="rtl"] .nav-links {
+                right: auto !important;
+                left: -100% !important;
+                transition: left 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+                border-left: none !important;
+                border-right: 1px solid rgba(var(--accent-gold-rgb), 0.2) !important;
+                box-shadow: 10px 0 30px rgba(0,0,0,0.6) !important;
+            }
+
+            .nav-links.mobile-active {
+                right: 0 !important;
+            }
+
+            body[style*="direction: rtl"] .nav-links.mobile-active, html[dir="rtl"] .nav-links.mobile-active {
+                left: 0 !important;
+                right: auto !important;
+            }
+
+            .nav-links li {
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links a {
+                font-size: 1.05rem;
+                letter-spacing: 2px;
+                padding: 10px 0;
+                display: block;
+            }
+
+            .header-actions {
+                gap: 8px;
+            }
+
+            .lang-switch {
+                padding: 5px 12px;
+                font-size: 0.75rem;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+
+            .hero {
+                padding: 110px 6% 60px 6%;
+                min-height: 90vh;
+                height: auto;
+            }
+
+            .hero .brand-statement {
+                font-size: 0.75rem;
+                letter-spacing: 2px;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+                letter-spacing: 2px;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+                letter-spacing: 1px;
+                margin-bottom: 30px;
+            }
+
+            .luxury-btn {
+                padding: 14px 30px;
+                font-size: 0.8rem;
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .collection {
+                padding: 70px 5%;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+                letter-spacing: 3px;
+            }
+
+            .section-header p {
+                font-size: 0.85rem;
+            }
+
+            #amSearch {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+
+            .filter-container {
+                gap: 8px;
+                margin-bottom: 35px;
+            }
+
+            .filter-nav-btn {
+                padding: 7px 18px;
+                font-size: 0.75rem;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                gap: 25px;
+            }
+
+            .product-card {
+                padding: 20px;
+            }
+
+            .product-card img {
+                height: 320px;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+
+            /* Optimized Floating Action Buttons on Mobile */
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            #themeBtn {
+                width: 44px;
+                height: 44px;
+                font-size: 17px;
+                bottom: 80px;
+                left: 20px;
+            }
+
+            #commentBtn {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+                bottom: 80px;
+                right: 20px;
+            }
+
+            #commentBox {
+                bottom: 140px;
+                right: 5%;
+                width: 90vw;
+            }
+
+            #topBtn {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+                bottom: 20px;
+                left: 20px;
+            }
+
+            .about-section {
+                padding: 70px 5%;
+            }
+        }
+
+        /* 📱 Small Smart Phones (<= 480px) */
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2rem; }
+            .product-grid { grid-template-columns: 1fr; }
+            .product-card img { height: 290px; }
+            .size-btn { padding: 6px 12px; font-size: 0.85rem; }
+            .add-cart-btn { padding: 14px; font-size: 0.85rem; }
+            .am-logo.nav-logo { font-size: 1.6rem; }
+            .login-circle-btn { width: 38px; height: 38px; font-size: 1rem; }
+            .user-avatar-wrap-circle { width: 38px; height: 38px; }
+            .logout-btn { width: 32px; height: 32px; }
+        }
+
+
+        /* 🔒 Mandatory Google Authentication Lock Wall */
+        #authWall {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at center, #181818 0%, #000000 85%);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.5s;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        body.light-mode #authWall {
+            background: radial-gradient(circle at center, #ffffff 0%, #eae3d2 85%);
+        }
+
+        #authWall.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .auth-card {
+            background: rgba(12, 12, 12, 0.9);
+            border: 1px solid rgba(var(--accent-gold-rgb), 0.35);
+            padding: 50px 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 440px;
+            width: 100%;
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 35px rgba(var(--accent-gold-rgb), 0.2);
+            animation: fadeInUp 0.8s var(--transition-smooth);
+        }
+
+        body.light-mode .auth-card {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 35px rgba(var(--accent-gold-rgb), 0.2);
+        }
+
+        .auth-title {
+            font-family: var(--font-serif);
+            color: var(--text-white);
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .auth-subtitle {
+            color: var(--text-gray);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+
+        .auth-gbtn-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ⚙️ Floating Gear Settings Widget */
+        .settings-widget {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 3000;
+        }
+
+        .gear-btn {
             width: 50px;
             height: 50px;
+            border-radius: 50%;
+            background: var(--bg-dark-card);
+            color: var(--accent-gold);
+            border: 1.5px solid var(--accent-gold);
+            font-size: 1.3rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 50%;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            transition: var(--transition-smooth);
-            z-index: 2000;
-            backdrop-filter: blur(5px);
-            overflow: hidden;
-        }
-        #themeBtn:hover {
-            transform: scale(1.12) rotate(20deg);
-            box-shadow: 0 4px 20px rgba(var(--accent-gold-rgb), 0.55);
-        }
-        /* Smooth icon transition inside button */
-        #themeBtn i {
-            transition: transform 0.45s cubic-bezier(0.23,1,0.32,1), opacity 0.3s;
-        }
-        #themeBtn.switching i {
-            transform: rotate(180deg) scale(0.5);
-            opacity: 0;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
         }
 
-        /* Tooltip above theme button */
-        #themeBtn::after {
-            content: attr(data-tooltip);
-            position: absolute;
-            bottom: 58px;
-            left: 50%;
-            transform: translateX(-50%) translateY(6px);
-            background: var(--bg-dark-card);
-            color: var(--text-white);
-            border: 1px solid rgba(var(--accent-gold-rgb), 0.3);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.72rem;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: 0.3s;
-            font-family: var(--font-sans);
-            letter-spacing: 1px;
+        .gear-btn:hover, .gear-btn.active {
+            transform: rotate(90deg) scale(1.1);
+            background: var(--accent-gold);
+            color: #000000;
+            box-shadow: 0 0 25px rgba(var(--accent-gold-rgb), 0.7);
         }
-        #themeBtn:hover::after {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
+
+        .settings-popup {
+            position: absolute;
+            bottom: 65px;
+            left: 0;
+            width: 210px;
+            background: var(--cart-bg);
+            border: 1px solid rgba(var(--accent-gold-rgb), 0.3);
+            border-radius: 14px;
+            padding: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            animation: fadeInUp 0.3s var(--transition-smooth);
+        }
+
+        .settings-popup.active {
+            display: flex;
+        }
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            color: var(--text-white);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid transparent;
+        }
+
+        .settings-item:hover {
+            background: rgba(var(--accent-gold-rgb), 0.15);
+            color: var(--accent-gold);
+            border-color: rgba(var(--accent-gold-rgb), 0.3);
+        }
+
+        .settings-item i {
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            width: 22px;
+            text-align: center;
         }
 
         /* --- ℹ️ About Us Section --- */
@@ -902,6 +1313,19 @@
 </head>
 <body>
 
+    <!-- 🔒 Mandatory Google Authentication Lock Wall (Shown until signed in) -->
+    <div id="authWall">
+        <div class="auth-card">
+            <div class="am-logo auth-logo">AM</div>
+            <h2 class="auth-title" data-i18n="auth-title">Welcome to AM</h2>
+            <p class="auth-subtitle" data-i18n="auth-subtitle">Please sign in with Google to access the site</p>
+            
+            <div class="auth-gbtn-wrap">
+                <div class="g_id_signin" data-type="standard" data-shape="pill" data-theme="filled_black" data-text="signin_with" data-size="large" data-logo_alignment="left"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- 🔍 Image View Modal -->
     <div id="imgModal" onclick="this.style.display='none'">
         <span class="close-modal">&times;</span>
@@ -914,16 +1338,23 @@
         <div class="spinner"></div>
     </div>
 
+    <!-- 📱 Mobile Navigation Drawer Backdrop Overlay -->
+    <div class="nav-overlay" id="navOverlay" onclick="closeMobileMenu()"></div>
+
     <header>
         <div class="am-logo nav-logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">AM</div>
-        <ul class="nav-links">
-            <li><a href="#" data-i18n="nav-home">Home</a></li>
-            <li><a href="#collection" data-i18n="nav-collection">Collection</a></li>
+        
+        <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Mobile Navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
 
-            <li><a href="#about" data-i18n="nav-about">About Us</a></li>
-            <li><a href="#" data-i18n="nav-world">World of AM</a></li>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" onclick="closeMobileMenu()" data-i18n="nav-home">Home</a></li>
+            <li><a href="#collection" onclick="closeMobileMenu()" data-i18n="nav-collection">Collection</a></li>
+            <li><a href="#about" onclick="closeMobileMenu()" data-i18n="nav-about">About Us</a></li>
+            <li><a href="#" onclick="closeMobileMenu()" data-i18n="nav-world">World of AM</a></li>
             <li>
-                <div class="cart-icon" onclick="toggleCart()">
+                <div class="cart-icon" onclick="toggleCart(); closeMobileMenu();">
                     <i class="fa-solid fa-bag-shopping"></i> 
                     <span data-i18n="nav-cart" style="margin-left:5px; font-family:'Montserrat', sans-serif; font-size:0.8rem; letter-spacing:2px; text-transform:uppercase;">Cart</span>
                     <span class="cart-count" id="cart-count">0</span>
@@ -939,9 +1370,13 @@
                      data-callback="handleCredentialResponse"
                      data-auto_prompt="false">
                 </div>
-                <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-text="signin_with" data-size="large"></div>
+                <div class="login-circle-btn" onclick="triggerGoogleSignIn()" title="تسجيل الدخول / Sign In">
+                    <i class="fa-solid fa-user"></i>
+                    <div class="g-id-wrapper">
+                        <div class="g_id_signin" data-type="icon" data-shape="circle" data-theme="outline" data-size="large"></div>
+                    </div>
+                </div>
             </div>
-            <div class="lang-switch" onclick="toggleLang()">العربية / EN</div>
         </div>
     </header>
 
@@ -1231,8 +1666,23 @@
     <button id="topBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"><i class="fas fa-arrow-up"></i></button>
     <div id="toast">Message</div>
 
-    <!-- 🌙☀️ Dark / Light Mode Toggle -->
-    <button id="themeBtn" onclick="toggleDarkLight()" data-tooltip="Light Mode"><i class="fa-solid fa-moon"></i></button>
+    <!-- ⚙️ Floating Gear Settings Widget (Theme & Language) -->
+    <div class="settings-widget">
+        <button id="gearBtn" class="gear-btn" onclick="toggleSettingsMenu()" title="الإعدادات / Settings">
+            <i class="fa-solid fa-gear"></i>
+        </button>
+
+        <div id="settingsMenu" class="settings-popup">
+            <div class="settings-item" onclick="toggleDarkLight()" title="تغيير لغة/مظهر الموقع">
+                <i class="fa-solid fa-moon" id="menuThemeIcon"></i>
+                <span id="menuThemeText">الوضع الليلي</span>
+            </div>
+            <div class="settings-item" onclick="toggleLang()" title="تغيير لغة الموقع">
+                <i class="fa-solid fa-globe"></i>
+                <span id="menuLangText">العربية / EN</span>
+            </div>
+        </div>
+    </div>
 
     <!-- 🛒 Side Cart Panel -->
     <div class="cart-sidebar" id="cartSidebar">
@@ -1278,6 +1728,36 @@
     </div>
 
     <script>
+        // 📱 Mobile Navigation Drawer Controls
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const navOverlay = document.getElementById('navOverlay');
+            const menuBtn = document.getElementById('mobileMenuBtn');
+
+            navLinks.classList.toggle('mobile-active');
+            navOverlay.classList.toggle('active');
+            menuBtn.classList.toggle('active');
+            
+            if (navLinks.classList.contains('mobile-active')) {
+                menuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            } else {
+                menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            }
+        }
+
+        function closeMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const navOverlay = document.getElementById('navOverlay');
+            const menuBtn = document.getElementById('mobileMenuBtn');
+
+            if (navLinks && navLinks.classList.contains('mobile-active')) {
+                navLinks.classList.remove('mobile-active');
+                navOverlay.classList.remove('active');
+                menuBtn.classList.remove('active');
+                menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            }
+        }
+
         // 🛒 Shopping Cart Logic
         let cart = [];
         let total = 0;
@@ -1425,7 +1905,9 @@
                 "about-subtitle": "Redefining Global Elegance",
                 "about-loc-title": "Our Location",
                 "about-loc-desc": "Fayoum, Ibshaway, Al-Ramlayah St.",
-                "about-contact-title": "Contact Us"
+                "about-contact-title": "Contact Us",
+                "auth-title": "Welcome to AM",
+                "auth-subtitle": "Please sign in with Google first to access the store"
             },
             ar: {
                 "nav-home": "الرئيسية", "nav-collection": "المجموعة", "nav-world": "عالم AM", "nav-about": "من نحن", "nav-cart": "عربة التسوق",
@@ -1452,7 +1934,9 @@
                 "about-subtitle": "إعادة تعريف الأناقة العالمية",
                 "about-loc-title": "موقعنا",
                 "about-loc-desc": "الفيوم، إبشواي، شارع الرملايه",
-                "about-contact-title": "اتصل بنا"
+                "about-contact-title": "اتصل بنا",
+                "auth-title": "أهلاً بك في AM",
+                "auth-subtitle": "يرجى تسجيل الدخول باستخدام حساب جوجل أولاً للوصول إلى المتجر"
             }
         };
 
@@ -1468,30 +1952,39 @@
             
             // UI spacing adjustments for Arabic
             const navLogo = document.querySelector('.nav-logo');
-            const langSwitch = document.querySelector('.lang-switch');
             const amBrand = document.querySelector('.am-brand');
             if (currentLang === 'ar') {
-                navLogo.style.marginRight = '0';
-                navLogo.style.marginLeft = 'auto';
-                langSwitch.style.marginRight = '20px';
-                langSwitch.style.marginLeft = '0';
-                if(amBrand) {
+                if (navLogo) {
+                    navLogo.style.marginRight = '0';
+                    navLogo.style.marginLeft = 'auto';
+                }
+                if (amBrand) {
                     amBrand.style.borderRight = 'none';
                     amBrand.style.paddingRight = '0';
                     amBrand.style.borderLeft = '1px solid #444';
                     amBrand.style.paddingLeft = '12px';
                 }
             } else {
-                navLogo.style.marginRight = 'auto';
-                navLogo.style.marginLeft = '0';
-                langSwitch.style.marginRight = '0';
-                langSwitch.style.marginLeft = '20px';
-                if(amBrand) {
+                if (navLogo) {
+                    navLogo.style.marginRight = 'auto';
+                    navLogo.style.marginLeft = '0';
+                }
+                if (amBrand) {
                     amBrand.style.borderLeft = 'none';
                     amBrand.style.paddingLeft = '0';
                     amBrand.style.borderRight = '1px solid #444';
                     amBrand.style.paddingRight = '12px';
                 }
+            }
+
+            // Update Gear Settings Labels
+            const menuThemeText = document.getElementById('menuThemeText');
+            const menuLangText = document.getElementById('menuLangText');
+            if (menuThemeText) {
+                menuThemeText.innerText = isLightMode ? (currentLang === 'ar' ? "الوضع المضيء" : "Light Mode") : (currentLang === 'ar' ? "الوضع الداكن" : "Dark Mode");
+            }
+            if (menuLangText) {
+                menuLangText.innerText = currentLang === 'ar' ? "العربية / EN" : "English / AR";
             }
 
             // Update text based on data-i18n attributes
@@ -1723,46 +2216,55 @@
             });
         });
 
+        // ⚙️ Settings Gear Widget Toggle
+        function toggleSettingsMenu() {
+            const menu = document.getElementById("settingsMenu");
+            const btn = document.getElementById("gearBtn");
+            if (menu) menu.classList.toggle("active");
+            if (btn) btn.classList.toggle("active");
+        }
+
+        document.addEventListener("click", (e) => {
+            const widget = document.querySelector(".settings-widget");
+            if (widget && !widget.contains(e.target)) {
+                const menu = document.getElementById("settingsMenu");
+                const btn = document.getElementById("gearBtn");
+                if (menu) menu.classList.remove("active");
+                if (btn) btn.classList.remove("active");
+            }
+        });
+
         // 🌙☀️ Dark / Light Mode Toggle
         let isLightMode = localStorage.getItem('am_light_mode') === 'true';
 
         function toggleDarkLight() {
-            const btn = document.getElementById('themeBtn');
-            const icon = btn.querySelector('i');
-
-            // Animate button spin
-            btn.classList.add('switching');
+            const gearBtn = document.getElementById('gearBtn');
+            if (gearBtn) gearBtn.classList.add('switching');
             setTimeout(() => {
                 isLightMode = !isLightMode;
                 applyCurrentMode();
-                btn.classList.remove('switching');
+                if (gearBtn) gearBtn.classList.remove('switching');
             }, 250);
         }
 
         function applyCurrentMode() {
-            const btn = document.getElementById('themeBtn');
-            const icon = btn.querySelector('i');
             const header = document.querySelector('header');
+            const menuThemeIcon = document.getElementById('menuThemeIcon');
+            const menuThemeText = document.getElementById('menuThemeText');
 
             if (isLightMode) {
                 document.body.classList.add('light-mode');
-                icon.className = 'fa-solid fa-sun';
-                btn.setAttribute('data-tooltip', 'Dark Mode');
-                // Update header JS-controlled background for light mode
-                if (window.scrollY > 50) {
-                    header.style.background = 'rgba(245,240,234,0.98)';
-                } else {
-                    header.style.background = 'rgba(245,240,234,0.92)';
+                if (menuThemeIcon) menuThemeIcon.className = 'fa-solid fa-sun';
+                if (menuThemeText) menuThemeText.innerText = currentLang === 'ar' ? 'الوضع المضيء' : 'Light Mode';
+                if (header) {
+                    header.style.background = window.scrollY > 50 ? 'rgba(245,240,234,0.98)' : 'rgba(245,240,234,0.92)';
                 }
             } else {
                 document.body.classList.remove('light-mode');
-                icon.className = 'fa-solid fa-moon';
-                btn.setAttribute('data-tooltip', 'Light Mode');
-                // Restore dark header
-                if (window.scrollY > 50) {
-                    header.style.background = 'rgba(0,0,0,0.95)';
-                } else {
-                    header.style.background = 'rgba(0,0,0,0.9)';
+                if (menuThemeIcon) menuThemeIcon.className = 'fa-solid fa-moon';
+                if (menuThemeText) menuThemeText.innerText = currentLang === 'ar' ? 'الوضع الداكن' : 'Dark Mode';
+                if (header) {
+                    header.style.background = window.scrollY > 50 ? 'rgba(0,0,0,0.95)' : 'rgba(0,0,0,0.9)';
                 }
             }
 
@@ -1773,6 +2275,12 @@
         applyCurrentMode();
 
         // 🔑 Google Identity Services & Auth Logic
+        function triggerGoogleSignIn() {
+            if (window.google && google.accounts && google.accounts.id) {
+                google.accounts.id.prompt();
+            }
+        }
+
         function handleCredentialResponse(response) {
             try {
                 const responsePayload = parseJwt(response.credential);
@@ -1784,6 +2292,7 @@
                 };
                 localStorage.setItem("am_user", JSON.stringify(userData));
                 renderUserProfile(userData);
+                checkSavedUser();
                 console.log("دخول ناجح من: " + responsePayload.email);
                 showToast(currentLang === 'ar' ? `أهلاً بك، ${responsePayload.name} 👋` : `Welcome, ${responsePayload.name} 👋`, true);
             } catch (e) {
@@ -1803,14 +2312,15 @@
         function renderUserProfile(userData) {
             const container = document.getElementById("user-profile");
             if (!container) return;
-            const prefix = currentLang === 'ar' ? 'أهلاً، ' : 'Welcome, ';
+            const isAr = currentLang === 'ar';
+            const logoutTitle = isAr ? 'تسجيل الخروج' : 'Sign Out';
+            const welcomeText = isAr ? `أهلاً، ${userData.name}` : `Welcome, ${userData.name}`;
 
             container.innerHTML = `
-                <div class="user-avatar-wrap" title="${userData.email}">
+                <div class="user-avatar-wrap-circle" title="${welcomeText} (${userData.email})">
                     <img src="${userData.picture}" alt="${userData.name}" class="user-avatar-img">
-                    <span class="user-name-text">${prefix}${userData.name}</span>
                 </div>
-                <button class="logout-btn" onclick="signOutUser()" title="${currentLang === 'ar' ? 'تسجيل الخروج' : 'Sign Out'}">
+                <button class="logout-btn" onclick="signOutUser()" title="${logoutTitle}">
                     <i class="fa-solid fa-right-from-bracket"></i>
                 </button>
             `;
@@ -1823,11 +2333,17 @@
 
         function checkSavedUser() {
             const savedUser = localStorage.getItem("am_user");
+            const authWall = document.getElementById("authWall");
             if (savedUser) {
                 try {
                     const userData = JSON.parse(savedUser);
                     renderUserProfile(userData);
-                } catch(e) {}
+                    if (authWall) authWall.classList.add("hidden");
+                } catch(e) {
+                    if (authWall) authWall.classList.remove("hidden");
+                }
+            } else {
+                if (authWall) authWall.classList.remove("hidden");
             }
         }
 
